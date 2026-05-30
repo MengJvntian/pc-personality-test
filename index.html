@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电脑组件性格测试</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5e6978;
+      --line: #d9e0e8;
+      --panel: #ffffff;
+      --bg: #f5f7fb;
+      --accent: #0f766e;
+      --accent-2: #2563eb;
+      --warm: #b45309;
+      --soft: #e9f5f3;
+      --danger: #b91c1c;
+      --shadow: 0 18px 45px rgba(25, 35, 50, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(15, 118, 110, .10), transparent 360px),
+        var(--bg);
+    }
+
+    button, input { font: inherit; }
+
+    .app {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 44px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      align-items: end;
+      padding: 18px 0 24px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .hero-panel, .question, .result-panel, .notice {
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+    }
+
+    .hero-panel {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .meter {
+      height: 10px;
+      border-radius: 999px;
+      background: #dce5ee;
+      overflow: hidden;
+    }
+
+    .meter > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width .25s ease;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      background: rgba(245, 247, 251, .94);
+      backdrop-filter: blur(12px);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn {
+      min-height: 40px;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #fff;
+      background: var(--accent);
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, opacity .15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn.secondary { color: var(--ink); background: #fff; border: 1px solid var(--line); }
+    .btn.blue { background: var(--accent-2); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+    .questions {
+      display: grid;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .question {
+      padding: 18px;
+      scroll-margin-top: 80px;
+    }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .q-type { display: none; }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      min-height: 48px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+
+    .option:hover { border-color: rgba(15, 118, 110, .55); background: var(--soft); }
+    .option input { margin-top: 4px; accent-color: var(--accent); }
+    .option span { line-height: 1.55; }
+
+    .warning {
+      display: none;
+      margin-top: 10px;
+      color: var(--danger);
+      font-size: 14px;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 16px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .results {
+      display: none;
+      margin-top: 22px;
+      gap: 18px;
+    }
+
+    .result-panel { padding: 20px; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .component-name {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 42px);
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--warm);
+      font-weight: 700;
+    }
+
+    .commentary {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .dimension-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .dim-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 42px;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .dim-row strong { white-space: nowrap; }
+
+    .dim-bar {
+      height: 10px;
+      background: #dce5ee;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .dim-bar span {
+      display: block;
+      height: 100%;
+      width: 50%;
+      background: var(--accent-2);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: #0f5d57;
+      font-size: 13px;
+    }
+
+    .share-box {
+      width: 100%;
+      min-height: 122px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      line-height: 1.7;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 820px) {
+      header, .result-grid { grid-template-columns: 1fr; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .actions { justify-content: stretch; }
+      .btn { flex: 1; }
+      .q-head { flex-direction: column; gap: 4px; }
+      .dim-row { grid-template-columns: 76px 1fr 34px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <section>
+        <h1>电脑组件性格测试</h1>
+        <p class="lead">做完 36 道轻松小题，看看你更像哪一种电脑组件。测试大约需要 3 到 5 分钟，结果仅供娱乐和自我观察。</p>
+      </section>
+      <aside class="hero-panel" aria-label="测试进度">
+        <div>
+          <div class="meter-label"><span>完成进度</span><strong id="progressText">0 / 36</strong></div>
+          <div class="meter"><span id="progressBar"></span></div>
+        </div>
+        <div class="pill">按第一感觉选择即可，没有标准答案</div>
+      </aside>
+    </header>
+
+    <div class="toolbar">
+      <span class="pill" id="statusPill">完成全部题目后即可查看结果</span>
+      <div class="actions">
+        <button class="btn secondary" id="resetBtn" type="button">重做</button>
+        <button class="btn blue" id="resultBtn" type="button">查看我的结果</button>
+      </div>
+    </div>
+
+    <section id="questions" class="questions" aria-label="测试问题"></section>
+
+    <section id="results" class="results" aria-live="polite">
+      <div class="result-grid">
+        <article class="result-panel">
+          <h2 class="component-name" id="resultName"></h2>
+          <p class="subtitle" id="resultSubtitle"></p>
+          <p class="commentary" id="resultCommentary"></p>
+          <div class="chips" id="resultChips"></div>
+        </article>
+        <article class="result-panel">
+          <h2>我的倾向雷达</h2>
+          <div class="dimension-list" id="dimensionList"></div>
+        </article>
+      </div>
+      <article class="result-panel">
+        <h2>分享我的结果</h2>
+        <textarea class="share-box" id="shareText" readonly></textarea>
+        <div class="footer-links">
+          <button class="btn" id="copyBtn" type="button">复制结果</button>
+          <button class="btn secondary" id="topBtn" type="button">查看题目</button>
+        </div>
+      </article>
+    </section>
+
+    <p class="notice">提示：本测试只用于娱乐和自我观察，不用于心理诊断。结果没有好坏之分，按真实感受作答就好。</p>
+  </main>
+
+  <script>
+    const dimensions = {
+      drive: "执行力",
+      logic: "逻辑分析",
+      social: "协作表达",
+      creativity: "创新想象",
+      stability: "情绪稳定",
+      adaptability: "适应弹性",
+      empathy: "共情支持",
+      autonomy: "自主边界"
+    };
+
+    const questions = [
+      { id: 1, type: "情境单选", text: "团队临时接到一个时间很紧的新任务，你最自然的反应是？", options: [
+        ["先拆目标、排优先级，然后开始推进", {drive:3, logic:1}],
+        ["先确认风险和依赖，避免后面返工", {logic:3, stability:1}],
+        ["先问大家状态，分配到每个人能承受的部分", {social:2, empathy:2}],
+        ["先想有没有更省力的新做法", {creativity:3, adaptability:1}]
+      ]},
+      { id: 2, type: "频率量表", text: "当计划突然变化时，你通常能较快调整节奏。", options: [
+        ["非常符合", {adaptability:3, stability:1}],
+        ["比较符合", {adaptability:2}],
+        ["不太符合", {stability:-1, adaptability:-1}],
+        ["很不符合", {stability:-2, adaptability:-2}]
+      ]},
+      { id: 3, type: "偏好单选", text: "面对一个复杂问题，你更喜欢从哪里开始？", options: [
+        ["数据、证据和因果链", {logic:3}],
+        ["人的动机和沟通关系", {empathy:2, social:1}],
+        ["可试验的小行动", {drive:2, adaptability:1}],
+        ["跳出框架重新定义问题", {creativity:3}]
+      ]},
+      { id: 4, type: "强迫选择", text: "如果只能选择一种工作环境，你会选？", options: [
+        ["目标明确、节奏紧凑", {drive:3, stability:1}],
+        ["规则清楚、质量标准高", {logic:2, stability:2}],
+        ["互动频繁、互相补位", {social:3, empathy:1}],
+        ["空间自由、允许实验", {creativity:2, autonomy:2}]
+      ]},
+      { id: 5, type: "情境单选", text: "朋友情绪低落来找你，你更可能怎么做？", options: [
+        ["先认真听，让对方把感受说完", {empathy:3, stability:1}],
+        ["帮他分析问题的关键原因", {logic:2, empathy:1}],
+        ["拉他做点事，先恢复行动感", {drive:2, social:1}],
+        ["提供一个新视角，让他看到别的可能", {creativity:2, adaptability:1}]
+      ]},
+      { id: 6, type: "频率量表", text: "你会主动为自己设定边界，拒绝不合理请求。", options: [
+        ["非常符合", {autonomy:3, stability:1}],
+        ["比较符合", {autonomy:2}],
+        ["不太符合", {empathy:1, autonomy:-1}],
+        ["很不符合", {empathy:1, autonomy:-2, stability:-1}]
+      ]},
+      { id: 7, type: "偏好单选", text: "你对新工具、新方法的态度更接近？", options: [
+        ["先试起来，边用边判断", {adaptability:3, drive:1}],
+        ["看清楚原理和成本后再用", {logic:2, stability:1}],
+        ["如果能提升表达或协作，就愿意学", {social:2, adaptability:1}],
+        ["喜欢探索它能不能做出新东西", {creativity:3}]
+      ]},
+      { id: 8, type: "情境单选", text: "会议上大家意见分裂，你通常会？", options: [
+        ["整理共同目标，把讨论拉回结论", {drive:2, social:1}],
+        ["拆分分歧点，逐条验证", {logic:3}],
+        ["观察气氛，先缓和冲突", {empathy:2, stability:1}],
+        ["提出第三种方案绕开僵局", {creativity:2, adaptability:1}]
+      ]},
+      { id: 9, type: "频率量表", text: "你在压力下仍能保持相对稳定的判断。", options: [
+        ["非常符合", {stability:3, logic:1}],
+        ["比较符合", {stability:2}],
+        ["不太符合", {stability:-1, adaptability:-1}],
+        ["很不符合", {stability:-3}]
+      ]},
+      { id: 10, type: "偏好单选", text: "完成任务后，你最在意哪件事？", options: [
+        ["结果是否及时交付", {drive:3}],
+        ["逻辑是否严谨可靠", {logic:3}],
+        ["合作过程是否顺畅", {social:2, empathy:1}],
+        ["方案是否有独特价值", {creativity:3}]
+      ]},
+      { id: 11, type: "情境单选", text: "你独自负责一个项目时，最容易展现的优势是？", options: [
+        ["自我驱动，不等别人催", {drive:2, autonomy:2}],
+        ["结构清晰，细节可控", {logic:2, stability:2}],
+        ["会主动同步，让别人放心", {social:3, empathy:1}],
+        ["能做出有辨识度的方案", {creativity:3, autonomy:1}]
+      ]},
+      { id: 12, type: "频率量表", text: "你能敏锐察觉别人没有直接说出口的情绪。", options: [
+        ["非常符合", {empathy:3, social:1}],
+        ["比较符合", {empathy:2}],
+        ["不太符合", {logic:1, empathy:-1}],
+        ["很不符合", {empathy:-2}]
+      ]},
+      { id: 13, type: "情境单选", text: "旅行计划被天气打乱，你会？", options: [
+        ["马上重排路线，尽量不浪费时间", {drive:2, adaptability:2}],
+        ["查天气、交通和备选方案再决定", {logic:2, stability:1}],
+        ["先照顾同行者心情和体力", {empathy:2, social:1}],
+        ["干脆把它变成随机探索", {creativity:2, adaptability:2}]
+      ]},
+      { id: 14, type: "偏好单选", text: "别人评价你时，哪句话最像你？", options: [
+        ["靠谱，事情交给你会往前走", {drive:2, stability:1}],
+        ["清醒，能看出问题本质", {logic:3}],
+        ["好沟通，能让人愿意合作", {social:2, empathy:1}],
+        ["有想法，经常冒出新点子", {creativity:3}]
+      ]},
+      { id: 15, type: "频率量表", text: "你喜欢保留一部分独处和自主安排的时间。", options: [
+        ["非常符合", {autonomy:3, stability:1}],
+        ["比较符合", {autonomy:2}],
+        ["不太符合", {social:1, autonomy:-1}],
+        ["很不符合", {social:2, autonomy:-2}]
+      ]},
+      { id: 16, type: "情境单选", text: "学习一项新技能时，你通常怎么入门？", options: [
+        ["找教程直接练，先做出成果", {drive:2, adaptability:1}],
+        ["系统理解概念和框架", {logic:3}],
+        ["找人交流经验，借助反馈", {social:2, empathy:1}],
+        ["做一个自己的小实验或作品", {creativity:2, autonomy:1}]
+      ]},
+      { id: 17, type: "强迫选择", text: "两种任务同时出现，你更愿意先做？", options: [
+        ["重要但麻烦的硬任务", {drive:3, stability:1}],
+        ["需要深度分析的难题", {logic:3}],
+        ["需要协调多人的事情", {social:3}],
+        ["没有标准答案的探索题", {creativity:2, autonomy:1}]
+      ]},
+      { id: 18, type: "频率量表", text: "当别人质疑你的想法时，你能区分观点和自尊。", options: [
+        ["非常符合", {stability:3, logic:1}],
+        ["比较符合", {stability:2}],
+        ["不太符合", {stability:-1, autonomy:-1}],
+        ["很不符合", {stability:-2, empathy:-1}]
+      ]},
+      { id: 19, type: "情境单选", text: "一个方案已经能用但不完美，你会？", options: [
+        ["先上线，再按反馈迭代", {drive:2, adaptability:2}],
+        ["补齐关键漏洞后再交付", {logic:2, stability:1}],
+        ["先确认使用者是否能接受", {empathy:2, social:1}],
+        ["继续打磨到更有亮点", {creativity:2, autonomy:1}]
+      ]},
+      { id: 20, type: "偏好单选", text: "你更容易被哪种成就感点亮？", options: [
+        ["把一堆事情高效完成", {drive:3}],
+        ["证明一个判断是准确的", {logic:3}],
+        ["让一群人配合得更好", {social:2, empathy:1}],
+        ["创造出别人没想到的东西", {creativity:3}]
+      ]},
+      { id: 21, type: "频率量表", text: "你能在混乱信息中快速抓住主线。", options: [
+        ["非常符合", {logic:2, drive:1}],
+        ["比较符合", {logic:2}],
+        ["不太符合", {logic:-1, adaptability:-1}],
+        ["很不符合", {logic:-2}]
+      ]},
+      { id: 22, type: "情境单选", text: "当你发现规则不合理时，你通常会？", options: [
+        ["找机会推动调整", {drive:2, autonomy:1}],
+        ["收集证据说明问题", {logic:2, stability:1}],
+        ["先理解制定规则的人在担心什么", {empathy:2, social:1}],
+        ["绕开旧规则设计新流程", {creativity:2, adaptability:1}]
+      ]},
+      { id: 23, type: "强迫选择", text: "你更希望自己被需要的原因是？", options: [
+        ["能扛事", {drive:3}],
+        ["能判断", {logic:3}],
+        ["能连接人", {social:3}],
+        ["能开新路", {creativity:3}]
+      ]},
+      { id: 24, type: "频率量表", text: "你会根据不同对象调整表达方式。", options: [
+        ["非常符合", {social:3, empathy:1}],
+        ["比较符合", {social:2}],
+        ["不太符合", {autonomy:1, social:-1}],
+        ["很不符合", {social:-2}]
+      ]},
+      { id: 25, type: "情境单选", text: "周末突然空出半天，你更可能？", options: [
+        ["处理积压事项，让之后轻松", {drive:2, stability:1}],
+        ["研究一个感兴趣的问题", {logic:2, autonomy:1}],
+        ["约人见面或陪伴重要的人", {social:2, empathy:1}],
+        ["即兴做点新鲜事", {creativity:2, adaptability:1}]
+      ]},
+      { id: 26, type: "频率量表", text: "你不太依赖外部认可来确认自己的选择。", options: [
+        ["非常符合", {autonomy:3, stability:1}],
+        ["比较符合", {autonomy:2}],
+        ["不太符合", {social:1, autonomy:-1}],
+        ["很不符合", {social:1, autonomy:-2}]
+      ]},
+      { id: 27, type: "情境单选", text: "如果你要组织一次活动，你最先关注？", options: [
+        ["时间表、分工和落地节点", {drive:2, logic:1}],
+        ["预算、风险和备用方案", {logic:2, stability:1}],
+        ["参与者体验和互动氛围", {social:2, empathy:2}],
+        ["主题感和独特记忆点", {creativity:3}]
+      ]},
+      { id: 28, type: "偏好单选", text: "面对重复性工作，你会？", options: [
+        ["设定节奏，稳定完成", {drive:2, stability:2}],
+        ["优化流程，减少错误", {logic:2, drive:1}],
+        ["和同伴配合，让过程没那么闷", {social:2, adaptability:1}],
+        ["尝试自动化或换一种做法", {creativity:2, adaptability:2}]
+      ]},
+      { id: 29, type: "频率量表", text: "你愿意为了长期目标承受短期不适。", options: [
+        ["非常符合", {drive:3, stability:1}],
+        ["比较符合", {drive:2}],
+        ["不太符合", {adaptability:1, drive:-1}],
+        ["很不符合", {drive:-2, stability:-1}]
+      ]},
+      { id: 30, type: "情境单选", text: "别人犯错影响到你时，你第一反应更接近？", options: [
+        ["先补位把损失降到最低", {drive:2, stability:1}],
+        ["定位错误发生在哪里", {logic:3}],
+        ["了解对方为什么会这样", {empathy:2, social:1}],
+        ["调整方法，避免下次同类问题", {adaptability:2, creativity:1}]
+      ]},
+      { id: 31, type: "强迫选择", text: "下面哪种状态更像你做事时的样子？", options: [
+        ["目标明确时冲得很快", {drive:3}],
+        ["很能记住上下文和细节", {logic:2, stability:1}],
+        ["能同时协调多条线", {social:2, adaptability:1}],
+        ["擅长跨界组合新方法", {creativity:2, adaptability:1}]
+      ]},
+      { id: 32, type: "频率量表", text: "你能接受别人和你有完全不同的节奏。", options: [
+        ["非常符合", {empathy:2, adaptability:2}],
+        ["比较符合", {empathy:1, adaptability:1}],
+        ["不太符合", {autonomy:1, empathy:-1}],
+        ["很不符合", {empathy:-2, social:-1}]
+      ]},
+      { id: 33, type: "情境单选", text: "做重大决定前，你最需要什么？", options: [
+        ["清楚知道下一步行动", {drive:2, stability:1}],
+        ["足够的信息和推理依据", {logic:3}],
+        ["重要关系人的意见和感受", {social:1, empathy:2}],
+        ["确认它符合自己的方向", {autonomy:2, creativity:1}]
+      ]},
+      { id: 34, type: "偏好单选", text: "在一群陌生人里，你通常？", options: [
+        ["有任务时会自然站出来推进", {drive:2, social:1}],
+        ["先观察结构和关系", {logic:1, stability:1}],
+        ["主动释放友好信号", {social:3, empathy:1}],
+        ["保持自己的节奏，等合适机会开口", {autonomy:2, stability:1}]
+      ]},
+      { id: 35, type: "频率量表", text: "你经常能把抽象想法转化成具体表达或作品。", options: [
+        ["非常符合", {creativity:3, drive:1}],
+        ["比较符合", {creativity:2}],
+        ["不太符合", {logic:1, creativity:-1}],
+        ["很不符合", {creativity:-2}]
+      ]},
+      { id: 36, type: "情境单选", text: "如果给你一个月改善自己的生活系统，你会优先？", options: [
+        ["建立日程、清单和行动闭环", {drive:2, stability:1}],
+        ["分析瓶颈，重构习惯机制", {logic:2, autonomy:1}],
+        ["改善关系、沟通和支持网络", {social:2, empathy:2}],
+        ["加入新体验，让生活更有能量", {creativity:2, adaptability:2}]
+      ]}
+    ];
+
+    const archetypes = [
+      {
+        name: "CPU 中央处理器型",
+        subtitle: "清醒的决策核心",
+        match: s => s.logic + s.drive + s.stability,
+        tags: ["擅长拆解", "判断可靠", "目标导向"],
+        comment: "你像系统里的 CPU，习惯把复杂信息变成可处理的任务、判断和步骤。你的优势是抓重点、做取舍、扛住关键节点，别人遇到混乱局面时常会期待你给出方向。你适合承担需要分析、规划、决策和推进的角色。需要留意的是，不是所有问题都只靠更强的理性就能解决；在关系和创意场景里，给不确定性和他人的情绪多留一点缓存，会让你的判断更有温度。"
+      },
+      {
+        name: "GPU 图形处理器型",
+        subtitle: "高并行的创意渲染者",
+        match: s => s.creativity + s.adaptability + Math.max(s.social, s.autonomy),
+        tags: ["想象活跃", "跨界组合", "善于表达"],
+        comment: "你像 GPU，擅长把模糊灵感渲染成可见的画面，也能在多种可能性之间快速并行试算。你不太满足于标准答案，常能提出让人眼前一亮的新路径。你适合创作、策划、产品构想、内容表达和探索性任务。需要留意的是，灵感如果缺少收束，容易变成过多窗口同时打开；给自己设置阶段性交付点，会让你的创造力更稳定地被看见。"
+      },
+      {
+        name: "主板 Motherboard 型",
+        subtitle: "让系统顺畅连接的协调枢纽",
+        match: s => s.social + s.empathy + s.stability,
+        tags: ["连接资源", "照顾体验", "协调冲突"],
+        comment: "你像主板，价值不只在单点性能，而在让不同模块能互相识别、稳定协作。你常能注意到人的状态、关系的张力和沟通里的隐性成本，因此适合组织、运营、管理、服务和需要多人配合的场景。需要留意的是，连接别人不等于无限供电；当你把自己的边界也纳入系统设计，你的支持会更持久、更有力量。"
+      },
+      {
+        name: "内存 RAM 型",
+        subtitle: "多线程现场调度者",
+        match: s => s.adaptability + s.social + s.drive,
+        tags: ["反应灵活", "现场感强", "多线并行"],
+        comment: "你像 RAM，擅长把眼前的信息快速调入工作区，在变化和多人互动中保持运转。你的长处是上手快、反馈快、能边做边调，尤其适合节奏变化大、需要临场处理的任务。需要留意的是，短期响应太多时，长期方向可能被挤出内存；定期清理任务、记录决策依据，会让你的灵活更有续航。"
+      },
+      {
+        name: "固态硬盘 SSD 型",
+        subtitle: "高速可靠的执行存储器",
+        match: s => s.drive + s.stability + Math.max(s.logic, s.autonomy),
+        tags: ["交付稳定", "行动迅速", "抗压耐用"],
+        comment: "你像 SSD，读写速度快，承诺过的事情通常能稳定落盘。你给人的感觉是可靠、干脆、有行动闭环，适合项目推进、执行管理、落地运营和需要持续产出的场景。需要留意的是，长期高负载也会损耗状态；把休息和复盘写进系统，不是降低效率，而是延长你的高性能寿命。"
+      },
+      {
+        name: "电源 PSU 型",
+        subtitle: "稳压供能的安全底座",
+        match: s => s.stability + s.empathy + s.autonomy,
+        tags: ["情绪稳", "能托底", "边界清楚"],
+        comment: "你像电源，平时可能不抢眼，但系统能不能安全运行，很大程度取决于你提供的稳定电压。你擅长在压力中守住基本盘，也能给别人一种可依靠的安全感。你适合风险控制、照护支持、长期协作和需要耐心的工作。需要留意的是，稳定不等于永远忍耐；当负载超过额定功率时，及时说明限制也是成熟的保护机制。"
+      },
+      {
+        name: "散热器 Cooler 型",
+        subtitle: "压力管理和节奏修复专家",
+        match: s => s.stability + s.adaptability + s.empathy,
+        tags: ["缓冲压力", "修复节奏", "温和灵活"],
+        comment: "你像散热器，擅长在高温场景里降低系统噪声，让事情回到可持续的温度。你通常能觉察压力、调整节奏，也愿意帮助团队从焦虑中恢复秩序。你适合危机协调、用户支持、团队辅助和需要耐心调节的场景。需要留意的是，不要只负责给别人降温；你的感受也需要被监测，必要时要主动停机维护。"
+      },
+      {
+        name: "机箱 Case 型",
+        subtitle: "有边界的空间设计者",
+        match: s => s.autonomy + s.stability + s.creativity,
+        tags: ["自我边界", "审美秩序", "内在方向"],
+        comment: "你像机箱，重视结构、空间和自我秩序。你不一定总是冲在最前面，但你很在意什么适合放进自己的生活系统，什么会制造噪声。你适合独立创作、策略规划、研究型任务和需要长期自我管理的工作。需要留意的是，边界太厚时也可能影响空气流通；选择性打开接口，会让真正合适的人和机会进入你的系统。"
+      }
+    ];
+
+    const questionsEl = document.querySelector("#questions");
+    const progressText = document.querySelector("#progressText");
+    const progressBar = document.querySelector("#progressBar");
+    const statusPill = document.querySelector("#statusPill");
+    const resultBtn = document.querySelector("#resultBtn");
+    const resetBtn = document.querySelector("#resetBtn");
+    const resultsEl = document.querySelector("#results");
+    const resultName = document.querySelector("#resultName");
+    const resultSubtitle = document.querySelector("#resultSubtitle");
+    const resultCommentary = document.querySelector("#resultCommentary");
+    const resultChips = document.querySelector("#resultChips");
+    const dimensionList = document.querySelector("#dimensionList");
+    const shareText = document.querySelector("#shareText");
+    const copyBtn = document.querySelector("#copyBtn");
+    const topBtn = document.querySelector("#topBtn");
+
+    function renderQuestions() {
+      questionsEl.innerHTML = questions.map(q => `
+        <article class="question" id="q${q.id}">
+          <div class="q-head">
+            <h2 class="q-title">${q.id}. ${q.text}</h2>
+            <span class="q-type">${q.type}</span>
+          </div>
+          <div class="options">
+            ${q.options.map((opt, index) => `
+              <label class="option">
+                <input type="radio" name="q${q.id}" value="${index}">
+                <span>${String.fromCharCode(65 + index)}. ${opt[0]}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="warning">这题还没有选择。</div>
+        </article>
+      `).join("");
+      questionsEl.addEventListener("change", updateProgress);
+    }
+
+    function getAnswers() {
+      return questions.map(q => {
+        const checked = document.querySelector(`input[name="q${q.id}"]:checked`);
+        return checked ? Number(checked.value) : null;
+      });
+    }
+
+    function updateProgress() {
+      const answered = getAnswers().filter(v => v !== null).length;
+      progressText.textContent = `${answered} / ${questions.length}`;
+      progressBar.style.width = `${answered / questions.length * 100}%`;
+      statusPill.textContent = answered === questions.length ? "已完成，可以生成结果" : `还差 ${questions.length - answered} 题`;
+      resultBtn.disabled = false;
+    }
+
+    function calculateScores(answers) {
+      const scores = Object.fromEntries(Object.keys(dimensions).map(key => [key, 0]));
+      answers.forEach((answer, index) => {
+        if (answer === null) return;
+        const delta = questions[index].options[answer][1];
+        Object.entries(delta).forEach(([key, value]) => scores[key] += value);
+      });
+      return scores;
+    }
+
+    function normalizeScore(value) {
+      return Math.max(0, Math.min(100, Math.round((value + 8) / 38 * 100)));
+    }
+
+    function pickArchetype(scores) {
+      return archetypes
+        .map(type => ({...type, score: type.match(scores)}))
+        .sort((a, b) => b.score - a.score)[0];
+    }
+
+    function buildResult() {
+      const answers = getAnswers();
+      const firstMissing = answers.findIndex(v => v === null);
+      document.querySelectorAll(".warning").forEach(w => w.style.display = "none");
+      if (firstMissing >= 0) {
+        const card = document.querySelector(`#q${questions[firstMissing].id}`);
+        card.querySelector(".warning").style.display = "block";
+        card.scrollIntoView({behavior: "smooth", block: "center"});
+        statusPill.textContent = `第 ${questions[firstMissing].id} 题还没有选`;
+        return;
+      }
+
+      const scores = calculateScores(answers);
+      const type = pickArchetype(scores);
+      const sortedDims = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const topDims = sortedDims.slice(0, 3).map(([key]) => dimensions[key]).join("、");
+      const lowDims = sortedDims.slice(-2).map(([key]) => dimensions[key]).join("、");
+
+      resultName.textContent = type.name;
+      resultSubtitle.textContent = type.subtitle;
+      resultCommentary.textContent = `${type.comment} 你的突出维度是 ${topDims}；相对需要刻意补足或借助外部系统支持的是 ${lowDims}。`;
+      resultChips.innerHTML = type.tags.map(tag => `<span class="chip">${tag}</span>`).join("");
+      dimensionList.innerHTML = Object.entries(dimensions).map(([key, label]) => {
+        const pct = normalizeScore(scores[key]);
+        return `
+          <div class="dim-row">
+            <strong>${label}</strong>
+            <div class="dim-bar"><span style="width:${pct}%"></span></div>
+            <span>${scores[key]}</span>
+          </div>
+        `;
+      }).join("");
+
+      const scoreLine = Object.entries(dimensions).map(([key, label]) => `${label}${scores[key]}`).join("，");
+      shareText.value = `我的电脑组件性格测试结果：${type.name}｜${type.subtitle}\n突出维度：${topDims}\n维度得分：${scoreLine}\n评语：${type.comment}`;
+      resultsEl.style.display = "grid";
+      resultsEl.scrollIntoView({behavior: "smooth", block: "start"});
+    }
+
+    async function copyResult() {
+      shareText.select();
+      try {
+        await navigator.clipboard.writeText(shareText.value);
+        copyBtn.textContent = "已复制";
+      } catch {
+        document.execCommand("copy");
+        copyBtn.textContent = "已复制";
+      }
+      setTimeout(() => copyBtn.textContent = "复制结果", 1200);
+    }
+
+    resetBtn.addEventListener("click", () => {
+      document.querySelectorAll("input[type=radio]").forEach(input => input.checked = false);
+      resultsEl.style.display = "none";
+      updateProgress();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    });
+    resultBtn.addEventListener("click", buildResult);
+    copyBtn.addEventListener("click", copyResult);
+    topBtn.addEventListener("click", () => questionsEl.scrollIntoView({behavior: "smooth"}));
+
+    renderQuestions();
+    updateProgress();
+  </script>
+</body>
+</html>
