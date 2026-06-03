@@ -10,7 +10,7 @@
     *{box-sizing:border-box} body{margin:0;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,rgba(15,118,110,.13),transparent 360px),var(--bg)} button,input{font:inherit}.app{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:28px 0 44px} header{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:end;padding:18px 0 24px} h1{margin:0 0 10px;font-size:clamp(30px,4vw,54px);line-height:1.04}.lead{margin:0;color:var(--muted);line-height:1.8;font-size:16px}.hero-panel,.question,.result-panel,.notice{background:var(--panel-2);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px}.hero-panel{padding:18px;display:grid;gap:12px}.meter-label{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-bottom:6px}.meter{height:10px;border-radius:999px;background:rgba(148,163,184,.35);overflow:hidden}.meter>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .25s ease}.toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}.pill{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);white-space:nowrap}.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}.btn{min-height:40px;border:0;border-radius:10px;padding:10px 14px;color:#fff;background:var(--accent);cursor:pointer;transition:transform .15s ease,opacity .15s ease}.btn:hover{transform:translateY(-1px)}.btn.secondary{color:var(--ink);background:var(--panel);border:1px solid var(--line)}.btn.blue{background:var(--accent-2)}.questions{display:grid;gap:16px;margin-top:8px}.question{padding:18px;scroll-margin-top:92px}.q-title{margin:0 0 12px;font-size:17px;line-height:1.55}.options{display:grid;gap:10px}.option{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;min-height:48px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--option);cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease}.option:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:var(--soft);transform:translateY(-1px)}.option input{margin-top:4px;accent-color:var(--accent)}.option span{line-height:1.55}.warning{display:none;margin-top:10px;color:var(--danger);font-size:14px}.notice{margin-top:18px;padding:16px;color:var(--muted);line-height:1.7}.results{display:none;margin-top:22px;gap:18px}.result-panel{padding:20px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.component-name{margin:0 0 8px;font-size:clamp(26px,4vw,42px)}.subtitle{margin:0 0 14px;color:var(--warm);font-weight:700}.commentary{margin:0;color:var(--muted);line-height:1.85}.dimension-list{display:grid;gap:12px}.dim-row{display:grid;grid-template-columns:92px 1fr 48px;gap:10px;align-items:center;font-size:14px}.dim-row strong{white-space:nowrap}.dim-bar{height:10px;background:rgba(148,163,184,.35);border-radius:999px;overflow:hidden}.dim-bar span{display:block;height:100%;width:50%;background:var(--accent-2)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{padding:7px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:13px}.share-box{width:100%;min-height:132px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;line-height:1.7;color:var(--ink);background:var(--option)}.type-image-wrap{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--option);margin-bottom:16px;box-shadow:var(--shadow)}.type-image{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}.result-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.meta-card{border:1px solid var(--line);border-radius:12px;background:var(--option);padding:10px}.meta-card span{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.meta-card strong{font-size:18px}.radar-wrap{display:grid;gap:12px}.radar-canvas{width:100%;max-width:520px;aspect-ratio:1/1;border:1px solid var(--line);border-radius:16px;background:var(--option);padding:10px}.share-preview{display:none;margin-top:14px}.share-preview img{max-width:min(360px,100%);border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--option)}.footer-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}@media(max-width:820px){header,.result-grid{grid-template-columns:1fr}.toolbar{align-items:stretch;flex-direction:column}.actions{justify-content:stretch}.btn{flex:1}.dim-row{grid-template-columns:76px 1fr 42px}}
   </style>
 </head>
-<body><main class="app"><header><section><h1>电脑组件性格测试 · 图腾分享版</h1><p class="lead">48 道选择题，覆盖工作、关系、压力、三观、道德判断、人生取向和自我边界。选项没有标准答案，也不刻意温和；按第一直觉选择，会更接近你的真实倾向。</p></section><aside class="hero-panel" aria-label="测试进度"><div><div class="meter-label"><span>完成进度</span><strong id="progressText">0 / 48</strong></div><div class="meter"><span id="progressBar"></span></div></div><div class="pill">支持本地缓存与白天 / 夜间模式</div></aside></header><div class="toolbar"><span class="pill" id="statusPill">完成全部题目后即可查看结果</span><div class="actions"><button class="btn secondary" id="themeBtn" type="button">切换夜间模式</button><button class="btn secondary" id="clearCacheBtn" type="button">清除缓存</button><button class="btn secondary" id="resetBtn" type="button">重做</button><button class="btn blue" id="resultBtn" type="button">查看我的结果</button></div></div><section id="questions" class="questions" aria-label="测试问题"></section><section id="results" class="results" aria-live="polite"><div class="result-grid"><article class="result-panel" id="shareCardSource"><div class="type-image-wrap"><img class="type-image" id="resultImage" alt="测试结果人格图腾"></div><h2 class="component-name" id="resultName"></h2><p class="subtitle" id="resultSubtitle"></p><div class="result-meta"><div class="meta-card"><span>主人格贴合度</span><strong id="primaryMatch">--%</strong></div><div class="meta-card"><span>副人格</span><strong id="secondType">--</strong></div></div><p class="commentary" id="resultCommentary"></p><div class="chips" id="resultChips"></div></article><article class="result-panel"><h2>人格雷达图</h2><div class="radar-wrap"><canvas class="radar-canvas" id="radarCanvas" width="720" height="720"></canvas><div class="dimension-list" id="dimensionList"></div></div></article></div><article class="result-panel"><h2>分享我的结果</h2><textarea class="share-box" id="shareText" readonly></textarea><div class="footer-links"><button class="btn" id="copyBtn" type="button">复制文字结果</button><button class="btn blue" id="cardBtn" type="button">生成完整分享卡片</button><a class="btn secondary" id="downloadCard" href="#" download="电脑组件人格测试结果.png" style="display:none;text-decoration:none">下载完整分享卡片</a><button class="btn secondary" id="topBtn" type="button">查看题目</button></div><div class="share-preview" id="sharePreview"><p class="notice" style="margin:0 0 12px">下面生成的是包含图腾、测试结果、匹配度、优势维度和雷达图的完整分享卡片；点击“下载完整分享卡片”保存。</p><img id="sharePreviewImg" alt="生成的完整分享卡片预览"></div></article></section><p class="notice">提示：本测试结果仅供娱乐和自我观察，不用于心理诊断。答题数据默认只保存在当前浏览器本地，不会上传服务器。</p></main>
+<body><main class="app"><header><section><h1>电脑组件性格测试 · 图腾分享版</h1><p class="lead">48 道选择题，覆盖工作、关系、压力、三观、道德判断、人生取向和自我边界。选项没有标准答案，也不刻意温和；按第一直觉选择，会更接近你的真实倾向。</p></section><aside class="hero-panel" aria-label="测试进度"><div><div class="meter-label"><span>完成进度</span><strong id="progressText">0 / 48</strong></div><div class="meter"><span id="progressBar"></span></div></div><div class="pill">支持本地缓存与白天 / 夜间模式</div></aside></header><div class="toolbar"><span class="pill" id="statusPill">完成全部题目后即可查看结果</span><div class="actions"><button class="btn secondary" id="themeBtn" type="button">切换夜间模式</button><button class="btn secondary" id="clearCacheBtn" type="button">清除缓存</button><button class="btn secondary" id="resetBtn" type="button">重做</button><button class="btn blue" id="resultBtn" type="button">查看我的结果</button></div></div><section id="questions" class="questions" aria-label="测试问题"></section><section id="results" class="results" aria-live="polite"><div class="result-grid"><article class="result-panel" id="shareCardSource"><div class="type-image-wrap"><img class="type-image" id="resultImage" alt="测试结果人格图腾"></div><h2 class="component-name" id="resultName"></h2><p class="subtitle" id="resultSubtitle"></p><div class="result-meta"><div class="meta-card"><span>主人格贴合度</span><strong id="primaryMatch">--%</strong></div><div class="meta-card"><span>副人格</span><strong id="secondType">--</strong></div></div><p class="commentary" id="resultCommentary"></p><div class="chips" id="resultChips"></div></article><article class="result-panel"><h2>人格雷达图</h2><div class="radar-wrap"><canvas class="radar-canvas" id="radarCanvas" width="720" height="720"></canvas><div class="dimension-list" id="dimensionList"></div></div></article></div><article class="result-panel"><h2>分享我的结果</h2><textarea class="share-box" id="shareText" readonly></textarea><div class="footer-links"><button class="btn" id="copyBtn" type="button">复制文字结果</button><button class="btn blue" id="cardBtn" type="button">生成完整分享卡片</button><a class="btn secondary" id="downloadCard" href="#" download="电脑组件人格测试结果.png" style="display:none;text-decoration:none">下载完整分享卡片</a><button class="btn secondary" id="topBtn" type="button">查看题目</button></div><div class="share-preview" id="sharePreview"><p class="notice" style="margin:0 0 12px">下面生成的是上方图腾、下方结果的完整分享卡片，文字不会遮挡图腾主体；点击“下载完整分享卡片”保存。</p><img id="sharePreviewImg" alt="生成的完整分享卡片预览"></div></article></section><p class="notice">提示：本测试结果仅供娱乐和自我观察，不用于心理诊断。答题数据默认只保存在当前浏览器本地，不会上传服务器。</p></main>
 <script>
 const STORE_KEY="pc-personality-totem-v4"; const THEME_KEY="pc-personality-theme";
 const dimensions = {
@@ -3748,23 +3748,76 @@ async function generateShareCard(){
     const canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1620;
     const ctx=canvas.getContext('2d');
     const img=await loadImage(archetypeImages[type.id]);
-    coverImage(ctx,img,0,0,1080,1620);
-    const g=ctx.createLinearGradient(0,0,0,1620);
-    g.addColorStop(0,'rgba(0,0,0,.10)');
-    g.addColorStop(.45,'rgba(0,0,0,.18)');
-    g.addColorStop(1,'rgba(0,0,0,.88)');
-    ctx.fillStyle=g; ctx.fillRect(0,0,1080,1620);
-    ctx.fillStyle='rgba(0,0,0,.58)'; roundRect(ctx,70,1010,940,485,34); ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,.30)'; ctx.lineWidth=2; ctx.stroke();
+
+    const themeColors={cpu:'#60a5fa',gpu:'#a855f7',motherboard:'#22c55e',ram:'#06b6d4',ssd:'#f59e0b',psu:'#f59e0b',cooler:'#38bdf8',case:'#ef4444'};
+    const accent=themeColors[type.id] || '#60a5fa';
+
+    // 底层卡片：先铺暗色科技背景，再分成上图下文两块，避免文字压住图腾主体。
+    const bg=ctx.createLinearGradient(0,0,0,1620);
+    bg.addColorStop(0,'#06111f');
+    bg.addColorStop(.58,'#07111f');
+    bg.addColorStop(1,'#020617');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,1080,1620);
+    ctx.fillStyle='rgba(255,255,255,.035)';
+    for(let i=0;i<70;i++){
+      const x=(i*157)%1080, y=(i*241)%1620;
+      ctx.fillRect(x,y,2+(i%5),2+(i%5));
+    }
+
+    // 上半部分：独立图腾展示区
+    const imageX=70, imageY=70, imageW=940, imageH=980;
+    ctx.save();
+    roundRect(ctx,imageX,imageY,imageW,imageH,36); ctx.clip();
+    coverImage(ctx,img,imageX,imageY,imageW,imageH);
+    const imageShade=ctx.createLinearGradient(0,imageY,0,imageY+imageH);
+    imageShade.addColorStop(0,'rgba(0,0,0,.03)');
+    imageShade.addColorStop(.72,'rgba(0,0,0,.02)');
+    imageShade.addColorStop(1,'rgba(0,0,0,.30)');
+    ctx.fillStyle=imageShade; ctx.fillRect(imageX,imageY,imageW,imageH);
+    ctx.restore();
+    ctx.strokeStyle='rgba(255,255,255,.30)'; ctx.lineWidth=2; roundRect(ctx,imageX,imageY,imageW,imageH,36); ctx.stroke();
+
+    // 小标题条，不遮挡图片主体
+    ctx.fillStyle='rgba(0,0,0,.45)'; roundRect(ctx,140,95,800,70,26); ctx.fill();
     ctx.textAlign='center';
-    ctx.fillStyle='#fff'; ctx.font='700 64px Microsoft YaHei, sans-serif'; ctx.fillText(type.name,540,1110);
-    ctx.font='32px Microsoft YaHei, sans-serif'; ctx.fillStyle='rgba(255,255,255,.82)'; ctx.fillText(type.subtitle,540,1165);
-    ctx.font='28px Microsoft YaHei, sans-serif'; ctx.fillText(`主人格贴合度 ${desc.closeness}%  ·  副人格 ${second.name.replace(/ 型$/,'')}`,540,1222);
+    ctx.fillStyle='rgba(255,255,255,.82)'; ctx.font='24px Microsoft YaHei, sans-serif';
+    ctx.fillText('COMPUTER COMPONENT PERSONALITY TEST',540,122);
+    ctx.fillStyle=accent; ctx.font='700 28px Microsoft YaHei, sans-serif';
+    ctx.fillText('图腾分享卡',540,153);
+
+    // 下半部分：结果信息区
+    const panelX=70, panelY=1085, panelW=940, panelH=460;
+    const panelGrad=ctx.createLinearGradient(panelX,panelY,panelX,panelY+panelH);
+    panelGrad.addColorStop(0,'rgba(15,23,42,.94)');
+    panelGrad.addColorStop(1,'rgba(2,6,23,.96)');
+    ctx.fillStyle=panelGrad; roundRect(ctx,panelX,panelY,panelW,panelH,36); ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.30)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.strokeStyle=accent; ctx.globalAlpha=.9; ctx.lineWidth=3; roundRect(ctx,panelX+14,panelY+14,panelW-28,panelH-28,28); ctx.stroke(); ctx.globalAlpha=1;
+
+    ctx.textAlign='left';
+    ctx.fillStyle='#fff'; ctx.font='700 58px Microsoft YaHei, sans-serif'; ctx.fillText(type.name,118,1170);
+    ctx.fillStyle='rgba(255,255,255,.78)'; ctx.font='30px Microsoft YaHei, sans-serif'; ctx.fillText(type.subtitle,118,1218);
+
+    ctx.fillStyle='rgba(255,255,255,.10)'; roundRect(ctx,118,1252,382,88,24); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.62)'; ctx.font='24px Microsoft YaHei, sans-serif'; ctx.fillText('主人格贴合度',145,1285);
+    ctx.fillStyle=accent; ctx.font='700 44px Microsoft YaHei, sans-serif'; ctx.fillText(`${desc.closeness}%`,145,1328);
+
+    ctx.fillStyle='rgba(255,255,255,.10)'; roundRect(ctx,526,1252,366,88,24); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.62)'; ctx.font='24px Microsoft YaHei, sans-serif'; ctx.fillText('副人格',553,1285);
+    ctx.fillStyle='#fff'; ctx.font='700 34px Microsoft YaHei, sans-serif'; ctx.fillText(second.name.replace(/ 型$/,''),553,1327);
+
     const top=Object.entries(norm).sort((a,b)=>b[1]-a[1]).slice(0,3);
-    const colors=['#60a5fa','#14b8a6','#f59e0b'];
-    top.forEach(([k,v],i)=>{const x=190+i*250; ctx.fillStyle='rgba(255,255,255,.72)'; ctx.font='26px Microsoft YaHei, sans-serif'; ctx.fillText(dimensions[k],x,1298); ctx.fillStyle=colors[i]; ctx.font='700 50px Microsoft YaHei, sans-serif'; ctx.fillText(v,x,1354);});
-    drawMiniRadar(ctx,norm,540,1426,92,'rgba(96,165,250,1)');
-    ctx.fillStyle='rgba(255,255,255,.62)'; ctx.font='24px Microsoft YaHei, sans-serif'; ctx.fillText('电脑组件性格测试 · 图腾分享版',540,1565);
+    ctx.font='24px Microsoft YaHei, sans-serif'; ctx.fillStyle='rgba(255,255,255,.62)'; ctx.fillText('前三优势维度',118,1394);
+    top.forEach(([k,v],i)=>{
+      const x=118+i*190;
+      ctx.fillStyle='rgba(255,255,255,.80)'; ctx.font='25px Microsoft YaHei, sans-serif'; ctx.fillText(dimensions[k],x,1430);
+      ctx.fillStyle=accent; ctx.font='700 42px Microsoft YaHei, sans-serif'; ctx.fillText(String(v),x,1482);
+    });
+
+    drawMiniRadar(ctx,norm,815,1428,92,accent);
+    ctx.textAlign='center'; ctx.fillStyle='rgba(255,255,255,.54)'; ctx.font='22px Microsoft YaHei, sans-serif';
+    ctx.fillText('本结果仅供娱乐与自我观察',540,1588);
+
     const url=canvas.toDataURL('image/png');
     sharePreviewImg.src=url;
     sharePreview.style.display='block';
